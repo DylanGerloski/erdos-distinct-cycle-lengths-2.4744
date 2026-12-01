@@ -8,6 +8,15 @@ f_s(n) is the largest number of edges in a graph on n vertices whose cycles all 
 f_s(n) = n + C sqrt(n) + o(sqrt(n)). Zhang, Wang and Tian (arXiv 2611.39523 v1) prove C^2 >= 2.450107 by a
 certificate in their Table 2.
 
+This is a computer search within Zhang, Wang and Tian's method: I tried 42 more graph types inside it, put 18 of
+them into the final table beside their five, and certified the result exactly. I chose the types because they raised
+the bound. That costs nothing in truth: the claim is a lower bound, and the certificate is checked exactly whatever
+led to it. Most of the gain comes from the new types, not a finer grid. With all 42 added types and a grid twice as
+fine, the method's floating-point optimum is about 2.475, and that figure is not certified. The certificate keeps
+the authors' 1/80 grid and their checker almost unchanged, so it leaves out GP(10,2) and GP(10,3), which are too
+slow for the checker's cycle count, and rounding the weights to exact fractions costs about 0.0007. So 2.4704 is
+what is proved, and the method's ceiling is not known.
+
 The certificate here gives C^2 >= 15810791/6400000 = 2.47043609375, exactly. It has 141 rows over 23 graph types:
 the paper's five and 18 more.
 
