@@ -26,7 +26,7 @@ R4 = lambda r: r["result"]
 STEPS = [
     (".", ["my_cert.py", "certificate.json", "out_claim.json"], 0,
      json_out("out_claim.json", lambda r: R4(r)["four_R_minus_M"] == "15810791/6400000" and R4(r)["cap_ok"]),
-     "the claim: C^2 >= 15810791/6400000 = 2.47043609375, capacity at most 1"),
+     "the bridge: C^2 >= 15810791/6400000 = 2.47043609375, capacity at most 1"),
     (".", ["my_cert.py", "--paper", "out_paper.json"], 0,
      json_out("out_paper.json", lambda r: r["paper"]["four_R_minus_M"] == "15680687/6400000"),
      "control: the paper's own Table 2 gives its printed 2.450107..."),
@@ -36,6 +36,21 @@ STEPS = [
     (".", ["my_cert.py", "plant_graph_rewired.json", "out_plant2.json"], 0,
      json_out("out_plant2.json", lambda r: not R4(r)["cap_ok"]),
      "plant: one added graph with an edge rewired breaks the capacity"),
+    (".", ["my_cert_lists.py", "certificate_1_160.json", "out_claim2_a.json"], 0,
+     json_out("out_claim2_a.json", lambda r: R4(r)["four_R_minus_M"] == "63345457/25600000" and R4(r)["cap_ok"]),
+     "the result, checker 1 (my_cert.py): C^2 >= 63345457/25600000 = 2.4744319140625"),
+    (".", ["exact_check.py", "certificate_1_160.json", "out_claim2_b.json"], 0,
+     json_out("out_claim2_b.json", lambda r: r["four_R_minus_M"] == "63345457/25600000" and r["cap_ok"]),
+     "the result, checker 2 (cycles from the cycle space): the same value"),
+    (".", ["my_cert_lists.py", "plant_1_160_row_raised.json", "out_plant3.json"], 0,
+     json_out("out_plant3.json", lambda r: not R4(r)["cap_ok"]),
+     "plant: row 0 of the result's certificate raised by 1/10000, checker 1 refuses"),
+    (".", ["exact_check.py", "plant_1_160_row_raised.json", "out_plant4.json"], 0,
+     json_out("out_plant4.json", lambda r: not r["cap_ok"]),
+     "plant: the same, checker 2 refuses"),
+    (".", ["cycles_check.py", "out_cycles.json"], 0,
+     json_out("out_cycles.json", lambda r: r["all_pass"]),
+     "both checkers' cycle counts: closed forms, brute force, plants, mutants (CHECKERS.md, T1-T4)"),
 ]
 
 def manifest():
